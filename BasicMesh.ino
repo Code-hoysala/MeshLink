@@ -1,41 +1,41 @@
-#include <SPI.h>
-#include <RF24.h>
 #include <MeshLink.h>
 
-MeshLink mesh(9, 10, 1);
+MeshLink mesh;
 
-void onDataReceived(uint8_t senderId, const uint8_t *data, uint8_t len) {
-    Serial.print("Received from Node #");
-    Serial.print(senderId);
-    Serial.print(" | Payload: ");
-
-    for (uint8_t i = 0; i < len; i++) {
-        Serial.print((char)data[i]);
-    }
-
-    Serial.println();
+void onMeshMessage(const uint8_t* senderMac, const char* payload, size_t len) {
+    char macStr[18];
+    mesh.formatMacString(senderMac, macStr, sizeof(macStr));
+    Serial.print(F("RX from "));
+    Serial.print(macStr);
+    Serial.print(F(" ("));
+    Serial.print(len);
+    Serial.print(F("B): "));
+    Serial.println(payload);
 }
 
 void setup() {
     Serial.begin(115200);
-    delay(1000);
+    while (!Serial);
 
-    if (!mesh.begin(onDataReceived)) {
-        Serial.println("NRF24 initialization failed!");
-        while (1) {}
+    mesh.begin();
+    mesh.onMessage(onMeshMessage);
+
+    uint8_t targetMac[6];
+    if (mesh.parseMacString("24:6F:28:AA:BB:CC", targetMac)) {
+        mesh.setTargetMac(targetMac);
     }
+    mesh.setTargetEndpoint("192.168.1.50", 8080);
 
-    Serial.println("UNO MeshLink active!");
+    uint8_t selfMac[6];
+    char selfMacStr[18];
+    mesh.getMacAddress(selfMac);
+    mesh.formatMacString(selfMac, selfMacStr, sizeof(selfMacStr));
+
+    Serial.print(F("MeshLink Node Ready. MAC: "));
+    Serial.println(selfMacStr);
+    mesh.send("HELLO_MESH");
 }
 
 void loop() {
     mesh.update();
-
-    static unsigned long lastSend = 0;
-    if (millis() - lastSend > 5000) {
-        lastSend = millis();
-        const char *msg = "Hello from UNO!";
-        mesh.broadcast((const uint8_t *)msg, strlen(msg));
-        Serial.println("Broadcasted message.");
-    }
 }
