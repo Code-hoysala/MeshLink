@@ -53,3 +53,21 @@ void loop() {
 ## License
 
 This project is provided as-is for educational and personal use.
+
+ _____________________________________________________________________________________________________________________________
+
+ # MeshLink
+
+Arduino library for MAC-addressed node messaging, optional gateway IP/port endpoint metadata, and serial pathway configuration.
+
+## Installation
+
+1. Download or clone the repository into your Arduino `libraries/MeshLink` folder.
+2. Restart the Arduino IDE and open **File > Examples > MeshLink > BasicNode**.
+
+## Usage
+
+- `begin()` / `update()` — initializes local state and polls incoming serial messages.
+- `getMacAddress()` / `formatMacString()` / `parseMacString()` — read and convert 6-byte MAC addresses.
+- `setTargetMac()` / `setTargetEndpoint()` / `clearTargetEndpoint()` — set target MAC and optional gateway IP/port.
+- `send()` / `sendToMac()` / `onMessage()` — transmit payloads and handle incoming messages.
