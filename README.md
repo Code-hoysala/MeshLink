@@ -62,10 +62,8 @@ Arduino library for MAC-addressed node messaging, optional gateway IP/port endpo
 
 ## Installation
 
-1. Download or clone the repository into your Arduino `libraries/MeshLink` folder.
-2. Restart the Arduino IDE and open **File > Examples > MeshLink > BasicNode**.
-
-## Usage
+1. Download or clone the repository into your Arduino `libraries/MeshLink` folder (keep `library.properties` and `src/` at the root of `MeshLink`, not nested).
+2. For the desktop configurator, download `meshlink-configurator.zip` from Releases instead of putting `configurator/` inside `libraries/`.
 
 - `begin()` / `update()` — initializes local state and polls incoming serial messages.
 - `getMacAddress()` / `formatMacString()` / `parseMacString()` — read and convert 6-byte MAC addresses.
